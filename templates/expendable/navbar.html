@@ -29,9 +29,9 @@
                             Academic
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="{% url 'course_materials' %}">Course Materials</a></li>
-                            <li><a class="dropdown-item" href="{% url 'study_group' %}">Study Group Creation</a></li>
-                            <li><a class="dropdown-item" href="{% url 'thesis_finder' %}">Thesis Member Finder</a></li>
+{#                            <li><a class="dropdown-item" href="{% url 'course_materials' %}">Course Materials</a></li>#}
+{#                            <li><a class="dropdown-item" href="{% url 'study_group' %}">Study Group Creation</a></li>#}
+{#                            <li><a class="dropdown-item" href="{% url 'thesis_finder' %}">Thesis Member Finder</a></li>#}
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
@@ -40,8 +40,8 @@
                             Campus
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="{% url 'lost_and_found' %}">Lost & Found</a></li>
-                            <li><a class="dropdown-item" href="{% url 'marketplace' %}">Marketplace</a></li>
+{#                            <li><a class="dropdown-item" href="{% url 'lost_and_found' %}">Lost & Found</a></li>#}
+{#                            <li><a class="dropdown-item" href="{% url 'marketplace' %}">Marketplace</a></li>#}
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
@@ -50,8 +50,8 @@
                             Social
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="{% url 'blog' %}">Blogs</a></li>
-                            <li><a class="dropdown-item" href="{% url 'event' %}">Events</a></li>
+{#                            <li><a class="dropdown-item" href="{% url 'blog' %}">Blogs</a></li>#}
+{#                            <li><a class="dropdown-item" href="{% url 'event' %}">Events</a></li>#}
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
@@ -61,7 +61,7 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             <li><a class="dropdown-item" href="{% url 'internship_and_job' %}">Internship & Job</a></li>
-                            <li><a class="dropdown-item" href="{% url 'developers' %}">Developers</a></li>
+{#                            <li><a class="dropdown-item" href="{% url 'developers' %}">Developers</a></li>#}
 
                         </ul>
                     </li>
@@ -85,10 +85,10 @@
                             <!-- User Profile -->
                             <a class="dropdown-item" href="{% url 'profile' %}">{{ user.get_full_name }}</a>
                             {% if notifications.count > 0 or notifications_study.count > 0 %}
-                                <a class="dropdown-item" href="{% url 'blog_notification' %}">Notifications <span
-                                        class="text-danger">({{ notifications.count|add:notifications_study.count }})</span></a>
+{#                                <a class="dropdown-item" href="{% url 'blog_notification' %}">Notifications <span#}
+{#                                        class="text-danger">({{ notifications.count|add:notifications_study.count }})</span></a>#}
                             {% else %}
-                                <a class="dropdown-item" href="{% url 'blog_notification' %}">Notifications</a>
+{#                                <a class="dropdown-item" href="{% url 'blog_notification' %}">Notifications</a>#}
 
                             {% endif %}
                             <!-- Settings Link -->

@@ -44,16 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'homepage',
-    'lost_and_found',
-    'thesis_finder',
-    'django_extensions',
-    'blog',
     'internship_and_job',
-    'course_materials_and_feedback',
-    'marketplace',
-    'django_browser_reload',
-    'events',
-    'study_group_app',
 ]
 
 MIDDLEWARE = [
@@ -81,8 +72,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'blog.templatetags.context_processors.notifications_processor',
-                'study_group_app.templatetags.context_processors.notifications_processor',
+                # 'blog.templatetags.context_processors.notifications_processor',
+                # 'study_group_app.templatetags.context_processors.notifications_processor',
             ],
         },
     },
@@ -98,7 +89,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'SmartUIU',
         'USER': 'root',
-        'PASSWORD': 'v*FDN4J9UaH)yF7',
+        'PASSWORD': '',
         'HOST': '127.0.0.1',
         'PORT': '3306',
     }

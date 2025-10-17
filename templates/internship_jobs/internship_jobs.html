@@ -82,6 +82,73 @@
                     <h1 class="text-white font-weight-bold">Welcome to the Job Board</h1>
                     <p class="text-white font-weight-bold">Find your next job opportunity!</p>
                 </div>
+                <div class="container mt-5">
+                    <div class="row align-items-center justify-content-center">
+                        <div class="col-md-7 text-center">
+                            <div class="d-grid gap-3">
+                                <a href="{% url 'internship_job_post' %}"
+                                   class="btn btn-warning btn-lg mb-1 custom-btn shadow-lg">Post Job</a>
+                                <a href="{% url 'internship_job_posted_jobs' %}"
+                                   class="btn btn-info btn-lg mb-1 custom-btn shadow-lg">Posted Jobs</a>
+                                <a href="{% url 'internship_job_applied_jobs' %}"
+                                   class="btn btn-info btn-lg mb-1 custom-btn shadow-lg">Applied Jobs</a>
+                                {% if not cv %}
+                                    <a href="{% url 'internship_job_create_cv' %}"
+                                       class="btn btn-warning btn-lg mb-1 custom-btn shadow-lg">Create CV</a>
+                                {% else %}
+                                    <a href="{% url 'internship_job_edit_cv' %}"
+                                       class="btn btn-warning btn-lg mb-1 custom-btn shadow-lg">Edit CV</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <style>
+                    .custom-btn {
+                        font-size: 1.3rem;
+                        padding: 15px 20px;
+                        border-radius: 50px;
+                        transition: transform 0.3s ease, background-color 0.3s ease;
+                        letter-spacing: 1px;
+                    }
+
+                    .custom-btn:hover {
+                        transform: scale(1.05);
+                        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+                    }
+
+                    .btn-warning {
+                        background-color: #e0c9a5;
+                        border: none;
+                    }
+
+                    .btn-warning:hover {
+                        background-color: #e68900;
+                    }
+
+                    .btn-info {
+                        background-color: #17a2b8;
+                        border: none;
+                    }
+
+                    .btn-info:hover {
+                        background-color: #138496;
+                    }
+
+                    .btn-success {
+                        background-color: #28a745;
+                        border: none;
+                    }
+
+                    .btn-success:hover {
+                        background-color: #218838;
+                    }
+
+                    /* Shadow effect for a more impactful design */
+                    .shadow-lg {
+                        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                    }
+                </style>
             </div>
         </div>
     </section>
@@ -123,7 +190,7 @@
                         <option value="part_time" {% if request.GET.job_type == "part_time" %}selected{% endif %}>
                             Part-time
                         </option>
-                        <option value="internship" {% if request.GET.job_type == "internship" %}selected{% endif %}>
+                        <option value="intern" {% if request.GET.job_type == "intern" %}selected{% endif %}>
                             Internship
                         </option>
                     </select>
@@ -215,8 +282,15 @@
                             <p class="text-muted">
                                 <strong>Company:</strong> {{ job.company }} <br>
                                 <strong>Location:</strong> {{ job.location }} <br>
-                                <strong>Deadline:</strong> {{ job.deadline }} <br>
                                 <strong>Salary:</strong> ${{ job.salary }} <br>
+                                {% if job.post_type == 'full_time' %}
+                                    <strong>Employment Status:</strong> Full Time <br>
+                                {% elif job.post_type == 'part_time' %}
+                                    <strong>Employment Status:</strong> Part Time <br>
+                                {% else %}
+                                    <strong>Employment Status:</strong> Intern <br>
+                                {% endif %}
+                                <strong>Deadline:</strong> {{ job.deadline }} <br>
                             </p>
                             <div class="row">
                                 <div class="col">

@@ -120,11 +120,18 @@
                             <div class="mb-2">
                                 <span><span class="icon-room mr-2"></span>{{ job.location }}</span>
                             </div>
-                            <div class="mb-2">
+                            {% if job.post_type == 'full_time' %}
+                                <div class="mb-2">
                                 <span><span class="icon-clock-o mr-2"></span><span
-                                        class="text-primary">{{ job.post_type }}</span></span>
-                            </div>
-                        </div>
+                                        class="text-primary">Full Time</span></span>
+                                </div>
+                            {% else %}
+
+                                <div class="mb-2">
+                                <span><span class="icon-clock-o mr-2"></span><span
+                                        class="text-primary">Part Time</span></span>
+                                </div>
+                            {% endif %}                        </div>
                     </div>
                 </div>
                 <div class="col-lg-4">
@@ -174,8 +181,15 @@
                             <li class="mb-2"><strong class="text-black">Published on:</strong> {{ job.created_at }}</li>
                             <li class="mb-2"><strong class="text-black">Vacancy:</strong> {{ job_single_data.vacancy }}
                             </li>
-                            <li class="mb-2"><strong class="text-black">Employment Status:</strong> {{ job.post_type }}
-                            </li>
+                            {% if job.post_type == 'full_time' %}
+                                <li class="mb-2"><strong class="text-black">Employment
+                                    Status:</strong> Full Time
+                                </li>
+                            {% else %}
+                                <li class="mb-2"><strong class="text-black">Employment
+                                    Status:</strong> Part Time
+                                </li>
+                            {% endif %}
                             <li class="mb-2"><strong class="text-black">Experience:</strong> {{ job.experience_level }}
                             </li>
                             <li class="mb-2"><strong class="text-black">Job Location:</strong> {{ job.location }}</li>

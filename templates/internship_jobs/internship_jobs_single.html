@@ -1,4 +1,5 @@
 {% load static %}
+
 <!doctype html>
 <html lang="en">
 {% include 'expendable/head.html' %}
@@ -120,10 +121,23 @@
                             <div class="mb-2">
                                 <span><span class="icon-room mr-2"></span>{{ job.location }}</span>
                             </div>
-                            <div class="mb-2">
+                            {% if job.post_type == 'full_time' %}
+                                <div class="mb-2">
                                 <span><span class="icon-clock-o mr-2"></span><span
-                                        class="text-primary">{{ job.post_type }}</span></span>
-                            </div>
+                                        class="text-primary">Full Time</span></span>
+                                </div>
+                            {% elif job.post_type == 'intern' %}
+                                <div class="mb-2">
+                                <span><span class="icon-clock-o mr-2"></span><span
+                                        class="text-primary">Intern</span></span>
+                                </div>
+                            {% else %}
+
+                                <div class="mb-2">
+                                <span><span class="icon-clock-o mr-2"></span><span
+                                        class="text-primary">Part Time</span></span>
+                                </div>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
@@ -135,6 +149,10 @@
                             {% if cv %}
                                 {% if job_check %}
                                     <p>You have already applied for this job!</p>
+                                {% elif job.posted_by_id == user.id %}
+                                    <p>You are the Admin</p>
+                                {% elif is_deadline_passed %}
+                                    <p>Application time is over</p>
                                 {% else %}
                                     <form method="post" action="{% url 'internship_job_single' job.id %}"
                                           onclick="return confirm('Once you apply for the job you won\'t be able to undo it. Are you sure you want to appy?')">
@@ -185,6 +203,10 @@
                             {% if cv %}
                                 {% if job_check %}
                                     <p>You have already applied for this job!</p>
+                                {% elif is_deadline_passed %}
+                                    <p>Application time is over</p>
+                                {% elif job.posted_by_id == user.id %}
+                                    <p>You are the Admin</p>
                                 {% else %}
                                     <form method="post" action="{% url 'internship_job_single' job.id %}"
                                           onclick="return confirm('Once you apply for the job you won\'t be able to undo it. Are you sure you want to appy?')">
@@ -202,16 +224,38 @@
                 </div>
 
                 <div class="col-lg-4">
-                    <div class="bg-light p-4 border rounded mb-4">
+                    <div class="bg-light p-2 border rounded mb-4">
                         <h3 class="text-primary mt-3 h5 pl-3 mb-3">Job Summary</h3>
                         <ul class="list-unstyled pl-3 mb-0">
                             <li class="mb-2"><strong class="text-black">Published on:</strong> {{ job.created_at }}</li>
-                            <li class="mb-2"><strong class="text-black">Vacancy:</strong> {{ job_single_data.vacancy }}
+                            <li class="mb-2"><strong class="text-black">Vacancy:</strong> {{ job.vacancy }}
                             </li>
-                            <li class="mb-2"><strong class="text-black">Employment Status:</strong> {{ job.post_type }}
-                            </li>
-                            <li class="mb-2"><strong class="text-black">Experience:</strong> {{ job.experience_level }}
-                            </li>
+                            {% if job.post_type == 'full_time' %}
+                                <li class="mb-2"><strong class="text-black">Employment
+                                    Status:</strong> Full Time
+                                </li>
+                            {% elif job.post_type == 'intern' %}
+                                <li class="mb-2"><strong class="text-black">Employment
+                                    Status:</strong> Intern
+                                </li>
+                            {% else %}
+                                <li class="mb-2"><strong class="text-black">Employment
+                                    Status:</strong> Part Time
+                                </li>
+                            {% endif %}
+
+                            {% if job.experience_level == 'entry_level' %}
+                                <li class="mb-2"><strong class="text-black">Experience:</strong> Entry Level</li>
+                            {% elif job.experience_level == 'mid_level' %}
+                                <li class="mb-2"><strong class="text-black">Experience:</strong> Mid Level</li>
+                            {% elif job.experience_level == 'senior_level' %}
+                                <li class="mb-2"><strong class="text-black">Experience:</strong> Senior Level</li>
+                            {% elif job.experience_level == 'all_levels' %}
+                                <li class="mb-2"><strong class="text-black">Experience:</strong> All Levels</li>
+                            {% else %}
+                                <li class="mb-2"><strong class="text-black">Experience:</strong> Not Specified</li>
+                            {% endif %}
+
                             <li class="mb-2"><strong class="text-black">Job Location:</strong> {{ job.location }}</li>
                             <li class="mb-2"><strong class="text-black">Salary:</strong> {{ job.salary }}</li>
                             <li class="mb-2"><strong class="text-black">Gender:</strong> {{ job.gender }}</li>

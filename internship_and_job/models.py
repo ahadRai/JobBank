@@ -50,6 +50,7 @@ class Job(models.Model):
     previous_experience = models.CharField(max_length=255, null=True, blank=True)
     skills_needed = models.TextField(null=True, blank=True)
     other_requirements = models.TextField(null=True, blank=True)
+    vacancy = models.IntegerField(default=1)  # New field for number of vacancies
 
     experience_level = models.CharField(max_length=20, choices=EXPERIENCE_LEVEL_CHOICES, null=True, blank=True)
     work_environment = models.CharField(max_length=20, choices=WORK_ENVIRONMENT_CHOICES, null=True, blank=True)

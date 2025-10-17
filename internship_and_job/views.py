@@ -3,6 +3,7 @@ from datetime import datetime
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.files.storage import FileSystemStorage
+from django.core.paginator import Paginator
 from django.db import transaction
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Job, CVProfile, Education, Experience, Skill, Language, Award
@@ -21,9 +22,10 @@ def home(request):
     if category:
         jobs = jobs.filter(category__id=category)
 
-    job_type = request.GET.get('job_type')
-    if job_type:
-        jobs = jobs.filter(job_type=job_type)
+    # Change job_type to post_type
+    post_type = request.GET.get('job_type')
+    if post_type:
+        jobs = jobs.filter(post_type=post_type)
 
     experience = request.GET.get('experience')
     if experience:
@@ -31,7 +33,7 @@ def home(request):
 
     work_env = request.GET.get('work_env')
     if work_env:
-        jobs = jobs.filter(work_env=work_env)
+        jobs = jobs.filter(work_environment=work_env)
 
     industry = request.GET.get('industry')
     if industry:
@@ -48,7 +50,6 @@ def home(request):
         jobs = jobs.order_by('-salary')
 
     cv = CVProfile.objects.filter(user_id=request.user.id).first()
-    print(cv)
     return render(request, 'internship_jobs/internship_jobs.html', {'jobs': jobs, 'cv': cv})
 
 
@@ -71,6 +72,7 @@ def internship_job_post_view(request):
         experience_level = request.POST.get('experience_level')
         work_environment = request.POST.get('work_environment')
         industry = request.POST.get('industry')
+        vacancy = request.POST.get('vacancy')
 
         if 'company_logo' in request.FILES:
             company_logo = request.FILES['company_logo']
@@ -98,7 +100,8 @@ def internship_job_post_view(request):
             deadline=deadline,
             experience_level=experience_level,
             work_environment=work_environment,
-            industry=industry
+            industry=industry,
+            vacancy=vacancy
         )
 
         job_post.save()
@@ -109,13 +112,42 @@ def internship_job_post_view(request):
     return render(request, 'internship_jobs/internship_jobs_post.html')
 
 
+# @login_required(login_url='/login')
+# def internship_job_single_view(request, id):
+#     job = Job.objects.get(id=id)
+#     cv = CVProfile.objects.filter(user_id=request.user.id).first()
+#     job_check = JobApplication.objects.filter(job_id=id, cv_profile=cv)
+#
+#     if request.method == 'POST' and cv:
+#         job_application = JobApplication.objects.create(
+#             job=job,
+#             cv_profile=cv,  # Use the user's CVProfile
+#         )
+#         job_application.save()
+#         messages.success(request, 'Application submitted successfully!')
+#         return redirect('internship_and_job')
+#     return render(request, 'internship_jobs/internship_jobs_single.html',
+#                   {'job': job, 'cv': cv, 'job_check': job_check})
+
+from django.utils import timezone  # Import timezone
+
+
 @login_required(login_url='/login')
 def internship_job_single_view(request, id):
     job = Job.objects.get(id=id)
     cv = CVProfile.objects.filter(user_id=request.user.id).first()
     job_check = JobApplication.objects.filter(job_id=id, cv_profile=cv)
 
-    if request.method == 'POST' and cv:
+    # Get the current time
+    current_time = timezone.now()
+
+    # Extract job deadline for comparison
+    job_deadline = job.deadline if job.deadline else None
+
+    # Check if the job's deadline has passed
+    is_deadline_passed = job_deadline < current_time if job_deadline else False
+
+    if request.method == 'POST' and cv and not is_deadline_passed:
         job_application = JobApplication.objects.create(
             job=job,
             cv_profile=cv,  # Use the user's CVProfile
@@ -123,8 +155,9 @@ def internship_job_single_view(request, id):
         job_application.save()
         messages.success(request, 'Application submitted successfully!')
         return redirect('internship_and_job')
+
     return render(request, 'internship_jobs/internship_jobs_single.html',
-                  {'job': job, 'cv': cv, 'job_check': job_check})
+                  {'job': job, 'cv': cv, 'job_check': job_check, 'is_deadline_passed': is_deadline_passed})
 
 
 @login_required(login_url='/login')
